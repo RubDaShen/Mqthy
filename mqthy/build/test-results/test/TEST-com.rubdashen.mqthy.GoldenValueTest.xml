@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.GoldenValueTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.021Z" hostname="RUBDASHEN" time="0.038">
+  <properties/>
+  <testcase name="row 7 - an operator and its function are the same value()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.001"/>
+  <testcase name="lowering adds a subtitle only where it adds scaffolding()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.001"/>
+  <testcase name="rows 15 and 16 - a whole power is arithmetic, not a rewrite()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <testcase name="every row the value layer can decide()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.022"/>
+  <testcase name="row 18 - narrowing with no rule firing has no step()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.001"/>
+  <testcase name="row 26 - subtraction is one fold, and the trace row 32 is built from()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <testcase name="rows 27 and 28 - an unprovable zero is sign_unknown, never a guess()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.01"/>
+  <testcase name="row 10 - undefined is absorbing, and zero does not rescue it()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <testcase name="row 30 - an odd root of a negative is real()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <testcase name="row 25 - the sign is proven numerically and the tree comes back untouched()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.001"/>
+  <testcase name="row 14 - an exact root is rule 5, and so a genuine rewrite()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <testcase name="row 21 - nesting does not change the canonical form()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.001"/>
+  <testcase name="row 5 - the acceptance test, and the trace row 31 is built from()" classname="com.rubdashen.mqthy.GoldenValueTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

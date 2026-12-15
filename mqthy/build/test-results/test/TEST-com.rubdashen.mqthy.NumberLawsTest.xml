@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.NumberLawsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.198Z" hostname="RUBDASHEN" time="0.211">
+  <properties/>
+  <testcase name="natural powers agree with BigInteger()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.014"/>
+  <testcase name="rationals obey the field laws()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.029"/>
+  <testcase name="scaling both halves of a fraction changes nothing()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.006"/>
+  <testcase name="rational arithmetic agrees with a reference fraction()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.115"/>
+  <testcase name="integer arithmetic agrees with BigInteger()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.016"/>
+  <testcase name="natural arithmetic agrees with BigInteger()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.012"/>
+  <testcase name="floor roots bracket the number between two consecutive powers()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.013"/>
+  <testcase name="powers obey the exponent laws()" classname="com.rubdashen.mqthy.NumberLawsTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

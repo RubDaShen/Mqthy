@@ -1,0 +1,66 @@
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+eclipse.project.name = appName + '-mqthy'
+
+// README §2 — this module is the language, and nothing else.
+//
+// It MUST NEVER list libGDX as a dependency. The one-way rule core -> mqthy is
+// enforced by the build rather than by discipline: with no gdx on this classpath,
+// `import com.badlogic.gdx.*` simply will not compile here. The payoff is that the
+// language test suite runs in milliseconds with no GL context and no window.
+dependencies {
+  api "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
+
+  testImplementation platform("org.junit:junit-bom:$junitVersion")
+  testImplementation "org.junit.jupiter:junit-jupiter"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+// The Gradle path stays ':mqthy' (README §2 names it), but the *artifact* cannot also be
+// called mqthy-<version>.jar: lwjgl3's runnable jar is named after appName, which is also
+// 'mqthy', and lwjgl3's distribution filters its libs folder by that filename. Two files
+// with one name collide there.
+base.archivesName = 'mqthy-lang'
+
+test {
+  useJUnitPlatform()
+
+  // Until the world exists (build order step 8), these results are the only thing this
+  // module has to show for itself -- and gradle.properties sets
+  // org.gradle.logging.level=quiet for the whole build, under which a passing run prints
+  // nothing at all. So results are reported at the quiet level as well, and the task
+  // always runs instead of going silently UP-TO-DATE. README §2's promise is that this
+  // suite takes milliseconds, which is what makes running it every time affordable.
+  outputs.upToDateWhen { false }
+  testLogging {
+    events 'passed', 'skipped', 'failed'
+    quiet {
+      events 'passed', 'skipped', 'failed'
+    }
+  }
+  afterSuite { suite, result ->
+    if (suite.parent == null) {
+      println "\n${result.testCount} tests: ${result.successfulTestCount} passed, " +
+          "${result.failedTestCount} failed, ${result.skippedTestCount} skipped"
+    }
+  }
+}
+
+// The rule above, made mechanical. If libGDX ever reaches this classpath -- however
+// indirectly -- `check` fails and names the offender.
+def compileArtifacts = configurations.compileClasspath.incoming.artifacts.resolvedArtifacts
+    .map { artifacts -> artifacts.collect { it.id.componentIdentifier.displayName } }
+
+tasks.register('verifyNoLibGdx') {
+  description = 'Fails if libGDX appears on the :mqthy classpath (README §2).'
+  inputs.property('artifacts', compileArtifacts)
+  doLast {
+    def offenders = compileArtifacts.get().findAll { it.contains('com.badlogicgames') }
+    if (!offenders.isEmpty()) {
+      throw new GradleException(
+        "README §2: :mqthy must never depend on libGDX, but found ${offenders}. " +
+        "The language module stays headless; put world/animation code in :core instead.")
+    }
+  }
+}
+
+check.dependsOn 'verifyNoLibGdx'

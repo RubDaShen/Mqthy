@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.SoundnessTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.539Z" hostname="RUBDASHEN" time="1.185">
+  <properties/>
+  <testcase name="a sum does not depend on order or grouping()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.269"/>
+  <testcase name="everything is its own additive and multiplicative inverse partner()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.187"/>
+  <testcase name="the type filter never calls a whole number a misfit()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.267"/>
+  <testcase name="a product does not depend on order, and is the same number however it is grouped()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.193"/>
+  <testcase name="the same expression always builds the same tree()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.05"/>
+  <testcase name="no random expression gets a wrong answer()" classname="com.rubdashen.mqthy.SoundnessTest" time="0.218"/>
+  <system-out><![CDATA[SoundnessTest (types): narrowed=1365 undecided=2
+SoundnessTest: agreed=3352 bothUndefined=648 declined=0 skipped=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

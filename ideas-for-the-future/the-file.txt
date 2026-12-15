@@ -1,0 +1,24 @@
+var a: natural = 9;
+var b: integer = -3;
+var c: rational = divide(dividend = 1, divisor = 3);
+var d: real = Mqthy.PI;
+
+var e: irrational = root(value = 2, index = 2);
+var f: dimension<of = 2> = root(value = -1, index = 2);
+var g: dimension<of = 1> = a;
+var h: dimension<of = 2> = add(1, root(value = -1, index = 2));
+var i: dimension<of = 2> = to_dimension(of = 2, value = 1);
+var j: dimension<of = 3> = to_dimension(of = 3, value = 1);
+var k: dimension<of = 0> = to_dimension(of = 0, value = 1);
+
+print(a); // 9
+print(b); // -3
+print(c); // 0.overline{3} // the world will show a "hat", the overline
+print(d); // π
+print(e); // √2
+print(f); // i
+print(g); // 9
+print(h); // 1 + i
+print(i); // i
+print(j); // mqthy.undefined.no_such_algebra
+print(k); // 0

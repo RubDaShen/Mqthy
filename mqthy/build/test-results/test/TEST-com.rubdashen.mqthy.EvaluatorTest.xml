@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.EvaluatorTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:47.567Z" hostname="RUBDASHEN" time="0.414">
+  <properties/>
+  <testcase name="widening is carried by the bind and by nothing else()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.018"/>
+  <testcase name="a textual failure produces no stream at all()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.011"/>
+  <testcase name="the sample trace of section 8_2()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.008"/>
+  <testcase name="golden row 32 - a subtraction is one absorb and no rewrite()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="arguments are evaluated in the order they were written()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.023"/>
+  <testcase name="a copy of a ghost is a ghost, and is not announced again()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.006"/>
+  <testcase name="a name bound straight to another name is a copy that becomes a citizen()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="a beat is one event, not one node()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="an annotation leaves a ghost alone()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="of two ghosts, the first is the one that remains()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="a reference spawns a copy and leaves the citizen where it is()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="golden row 31 - the acceptance sequence()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.011"/>
+  <testcase name="the acceptance program of section 12()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="what cannot be told is announced the same way()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.009"/>
+  <testcase name="a ghost takes in whatever it touches and remains itself()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="past the step budget, calls are declined one by one()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="golden row 14 - an exact root is a rewrite, and narrows on its last step()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="JSON strings are escaped()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.016"/>
+  <testcase name="golden row 7 - an operator plays exactly as its function does()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="every kind of event has its JSON()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="a narrowing is announced where the value stands, and then bound()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="a name can be used any number of times()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="brackets leave no frame behind()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="golden row 18 - narrowing with no rule firing has no event of its own()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="an empty program is an empty stream()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="every event carries the span of what produced it()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.0"/>
+  <testcase name="the sample trace as JSON()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <testcase name="random programs produce well-formed streams that agree with their values()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.298"/>
+  <testcase name="a call with no value is absorbed, and then goes dark()" classname="com.rubdashen.mqthy.EvaluatorTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

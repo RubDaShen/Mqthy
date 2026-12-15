@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.LexerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.162Z" hostname="RUBDASHEN" time="0.013">
+  <properties/>
+  <testcase name="formatted errors point a caret at the span()" classname="com.rubdashen.mqthy.LexerTest" time="0.004"/>
+  <testcase name="digits are ASCII only, as the grammar says()" classname="com.rubdashen.mqthy.LexerTest" time="0.002"/>
+  <testcase name="all eight surface functions lex as FUNC()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="a decimal point with no digits after it is a compile error()" classname="com.rubdashen.mqthy.LexerTest" time="0.001"/>
+  <testcase name="type names are contextual, not reserved()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="letters are ASCII only, as the grammar says()" classname="com.rubdashen.mqthy.LexerTest" time="0.003"/>
+  <testcase name="columns reset on each line while offsets keep counting()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="spans carry line, column, length and offset()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="decimal literals lex as one number token()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="classifies keywords, functions and identifiers()" classname="com.rubdashen.mqthy.LexerTest" time="0.0"/>
+  <testcase name="an unknown character is a compile error naming it()" classname="com.rubdashen.mqthy.LexerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

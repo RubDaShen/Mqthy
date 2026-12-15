@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.AlgebraTest" tests="45" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:47.301Z" hostname="RUBDASHEN" time="0.262">
+  <properties/>
+  <testcase name="a rational between two sums does not care how the product was grouped()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.052"/>
+  <testcase name="a whole power of a product is the product of the powers()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.006"/>
+  <testcase name="rule 1 - a power of one()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="rule 4 cascades until no two bases are alike()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.002"/>
+  <testcase name="undefined is absorbing, through every function()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.003"/>
+  <testcase name="like terms are collected, so x + x and 2x are one object()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="an absorbed undefined still points at where it went wrong()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="division by zero keeps its name however it arrives()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="an exponent has to come out rational()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="proportional sums are the same base()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.007"/>
+  <testcase name="sums are flattened, sorted, and keep their constant last()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="a root spreads over a product only where that is true()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.004"/>
+  <testcase name="rule 4 treats a bare factor as a power of one()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="abs is decided on the spot and never becomes a node()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.002"/>
+  <testcase name="the smart constructors are n-ary and return a trace()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="powers and roots undo each other where they should()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.002"/>
+  <testcase name="rule 2 - a power of zero, only over a base proven non-zero()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.022"/>
+  <testcase name="addition and multiplication commute and associate structurally()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.002"/>
+  <testcase name="a sum never has a trace()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="rule 3 is always true for whole and odd outer exponents()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="rule 4 then rule 2 - a thing over itself is one()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="an even root of a negative is reserved for complex()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.022"/>
+  <testcase name="x over x is one, whatever shape x has()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.002"/>
+  <testcase name="where a node came from is not part of what it is()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.005"/>
+  <testcase name="canonicalisation is incomplete by design, and never wrong about it()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.01"/>
+  <testcase name="a power too large to hold is budget_exhausted, and says so at once()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="arithmetic is not a rewrite()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="what lowering invents is synthesized, what the programmer wrote is not()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="a negative sum that can be turned round is, and then rule 3 is true()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="rule 3 does not fire where it would be false()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.021"/>
+  <testcase name="rule 5 - a root is taken only when it comes out exactly()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="x minus x is zero, whatever shape x has()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="rule 3 - a power of a power()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="rule 3 fires for an even root once the base is proven non-negative()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="a rule that changes nothing on screen is not a step()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="a coefficient sits in front of its radical()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="identities collapse()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="the magnitude budget also stops numbers that grow one step at a time()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="inside a product a sum is held as its primitive part()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="whole powers of rationals are folded()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="a result carries the span of the call that produced it()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.0"/>
+  <testcase name="a rational times a sum is that sum, scaled()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="abs needs only as much as it needs()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <testcase name="a symbolic base is held to the same guards as a literal one()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.052"/>
+  <testcase name="each step starts where the last one ended, and the last ends on the value()" classname="com.rubdashen.mqthy.AlgebraTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

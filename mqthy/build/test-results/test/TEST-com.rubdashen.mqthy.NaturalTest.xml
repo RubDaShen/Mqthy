@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.NaturalTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.176Z" hostname="RUBDASHEN" time="0.015">
+  <properties/>
+  <testcase name="leading zeros do not change the number()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="addition and multiplication()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="parse takes ASCII digits and nothing else()" classname="com.rubdashen.mqthy.NaturalTest" time="0.004"/>
+  <testcase name="a natural cannot be negative()" classname="com.rubdashen.mqthy.NaturalTest" time="0.001"/>
+  <testcase name="dividing by zero is a caller bug at this layer()" classname="com.rubdashen.mqthy.NaturalTest" time="0.002"/>
+  <testcase name="ordering follows the number line()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="a natural has no negative powers()" classname="com.rubdashen.mqthy.NaturalTest" time="0.002"/>
+  <testcase name="division gives a quotient and a remainder()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="bit length is the size of the magnitude()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="toString is plain decimal digits()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="magnitude is unbounded()" classname="com.rubdashen.mqthy.NaturalTest" time="0.001"/>
+  <testcase name="powers by repeated squaring()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="floor root is the largest whole root()" classname="com.rubdashen.mqthy.NaturalTest" time="0.002"/>
+  <testcase name="parity and narrowing to Int()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="equality is structural()" classname="com.rubdashen.mqthy.NaturalTest" time="0.001"/>
+  <testcase name="greatest common divisor()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="subtraction needs the larger operand first()" classname="com.rubdashen.mqthy.NaturalTest" time="0.002"/>
+  <testcase name="zero and one are what they say()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <testcase name="zero to the zero is the empty product down here()" classname="com.rubdashen.mqthy.NaturalTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

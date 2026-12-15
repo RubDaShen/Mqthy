@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.TypeCheckerTest" tests="25" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:49.727Z" hostname="RUBDASHEN" time="0.047">
+  <properties/>
+  <testcase name="widening is implicit and always safe()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="golden row 12 - with no annotation the type is the computed type()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="a tree pinned between two whole numbers is not whole()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="a name used before its declaration is a compile error that says where it is()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.003"/>
+  <testcase name="a tree that cannot be told from a whole number is type_unknown()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.017"/>
+  <testcase name="a tree that is provably irrational is a narrowing()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="a name that was never declared is a compile error()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.003"/>
+  <testcase name="an exact value that does not fit is a narrowing()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="golden row 11 - narrowing is a value, not an error()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="an undefined value keeps its own reason through any annotation()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="a name is found wherever in an expression it sits()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.004"/>
+  <testcase name="a type name is only a type after a colon()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="what can be proven irrational, and what cannot()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="a negative that cannot be told from a whole number is still not a natural()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.006"/>
+  <testcase name="a near miss is settled by more precision, and capped by the budget()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="names are checked before anything is evaluated()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.002"/>
+  <testcase name="golden row 13 - widening()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="a name is declared once()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.003"/>
+  <testcase name="a program whose names are in order passes unchanged()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="naming an intermediate never changes the answer()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="narrowing never takes an absolute value or rounds()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="golden rows 1 to 4 - a value that is what it says it is()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.001"/>
+  <testcase name="a declared type is a filter, not a constraint()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <testcase name="a name cannot be used in its own declaration()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.002"/>
+  <testcase name="an undefined points at where it went wrong()" classname="com.rubdashen.mqthy.TypeCheckerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

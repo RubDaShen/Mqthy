@@ -2,6 +2,10 @@
 eclipse.project.name = appName + '-core'
 
 dependencies {
+  // README §2 — the dependency runs one direction only: core -> mqthy. The language
+  // never sees the world.
+  implementation project(':mqthy')
+
   api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
   api "com.badlogicgames.gdx:gdx:$gdxVersion"
   api "games.rednblack.miniaudio:miniaudio:$miniaudioVersion"
@@ -10,8 +14,32 @@ dependencies {
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
   }
+
+  testImplementation platform("org.junit:junit-bom:$junitVersion")
+  testImplementation "org.junit.jupiter:junit-jupiter"
+  testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 jar {
   duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// The parts of the world that are plain logic -- the beat clock, what stands where after
+// which beat -- are tested here with no window and no GL context. Reported the same way
+// as :mqthy's tests, and for the same reason: gradle.properties silences everything else.
+test {
+  useJUnitPlatform()
+  outputs.upToDateWhen { false }
+  testLogging {
+    events 'passed', 'skipped', 'failed'
+    quiet {
+      events 'passed', 'skipped', 'failed'
+    }
+  }
+  afterSuite { suite, result ->
+    if (suite.parent == null) {
+      println "\n${result.testCount} tests: ${result.successfulTestCount} passed, " +
+          "${result.failedTestCount} failed, ${result.skippedTestCount} skipped"
+    }
+  }
 }

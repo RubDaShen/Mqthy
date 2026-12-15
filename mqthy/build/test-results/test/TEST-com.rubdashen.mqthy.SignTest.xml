@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rubdashen.mqthy.SignTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-15T01:49:48.455Z" hostname="RUBDASHEN" time="0.083">
+  <properties/>
+  <testcase name="the grid rounds outward and never inward()" classname="com.rubdashen.mqthy.SignTest" time="0.0"/>
+  <testcase name="partial knowledge is still knowledge()" classname="com.rubdashen.mqthy.SignTest" time="0.006"/>
+  <testcase name="tier 1 reads the sign off the shape of the tree()" classname="com.rubdashen.mqthy.SignTest" time="0.001"/>
+  <testcase name="a root too large to extract is declined, not guessed()" classname="com.rubdashen.mqthy.SignTest" time="0.0"/>
+  <testcase name="intervals are one-sided - a true zero is never proven()" classname="com.rubdashen.mqthy.SignTest" time="0.055"/>
+  <testcase name="a small difference is settled by more precision()" classname="com.rubdashen.mqthy.SignTest" time="0.001"/>
+  <testcase name="tier 2 proves a sign by excluding zero()" classname="com.rubdashen.mqthy.SignTest" time="0.001"/>
+  <testcase name="sums and products of knowledge agree with every sign they could stand for()" classname="com.rubdashen.mqthy.SignTest" time="0.017"/>
+  <testcase name="an enclosure really does contain the value()" classname="com.rubdashen.mqthy.SignTest" time="0.001"/>
+  <testcase name="a zero that does canonicalise is simply zero()" classname="com.rubdashen.mqthy.SignTest" time="0.001"/>
+  <testcase name="knowledge is a set of signs still possible()" classname="com.rubdashen.mqthy.SignTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
