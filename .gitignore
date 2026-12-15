@@ -6,6 +6,7 @@ gradle-app.setting
 /core/build/
 /lwjgl2/build/
 /lwjgl3/build/
+/mqthy/build/
 /html/build/
 /teavm/build/
 /ios/build/
@@ -70,6 +71,7 @@ www-test/
 /core/bin/
 /lwjgl2/bin/
 /lwjgl3/bin/
+/mqthy/bin/
 /html/bin/
 /teavm/bin/
 /ios/bin/
