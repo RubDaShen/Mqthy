@@ -26,7 +26,7 @@ class StagingTest {
     }
 
     private fun bodyWidth(figure: Figure, spot: Spot): Float =
-        (maxOf(lettering(figure).label.length, 2) * cell + Build.ELBOW_ROOM) * spot.scale
+        (maxOf(lettering(figure).label.length, 2) * cell + Build.CLEARANCE) * spot.scale
 
     // --------------------------------------------------------------- lettering
 
@@ -101,10 +101,10 @@ class StagingTest {
         // Tall or short, a citizen and its little hops fit under the arena's captions...
         for (height in listOf(260f, 330f, 500f, 900f)) {
             val stage = Staging(1280f, height, cell, captionCell)
-            val head = stage.edgeFloor + Staging.EDGE_SCALE * (Build.LEG + Build.BODY)
-            assertTrue(stage.arenaFloor - Build.CAPTION_DROP >= head + Staging.HEADROOM, "at height $height")
+            val head = stage.edgeFloor + Staging.EDGE_SCALE * Build.BODY
+            assertTrue(stage.arenaFloor - Build.CAPTION_DROP >= head + Staging.HEADROOM - 1e-3f, "at height $height")
             // ...and there is a figure and a half of sky left above the arena to fall through.
-            assertTrue(height - stage.arenaFloor >= 1.5f * (Build.LEG + Build.BODY), "at height $height")
+            assertTrue(height - stage.arenaFloor >= 1.5f * Build.BODY, "at height $height")
         }
         assertEquals(360f, Staging(1280f, 900f, cell, captionCell).arenaFloor)
     }

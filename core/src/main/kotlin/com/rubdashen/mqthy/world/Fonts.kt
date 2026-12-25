@@ -27,8 +27,12 @@ internal class Face(
     /** The width of one character, whichever character it is. */
     val cell: Float = font.data.getGlyph('0').xadvance.toFloat()
 
-    private val capHeight: Float = font.capHeight
+    /** How tall a capital or a digit is: most of what a figure wears is this tall. */
+    val capHeight: Float = font.capHeight
     private val smallHeight: Float = font.xHeight
+
+    // The corners of the strips a leaning glyph is cut into, kept from one frame to the next.
+    private var strips = FloatArray(0)
 
     fun width(text: String): Float = text.length * cell
 
@@ -56,7 +60,99 @@ internal class Face(
         font.draw(batch, text, -width(text) / 2f, capHeight / 2f)
     }
 
+    /**
+     * The same, with the top of [text] carried sideways by [lean] of its own height while
+     * its baseline stays where it is: how a figure looks at something (§9.3). It is its
+     * own height that counts, so that a small letter turns its head as far, for its size,
+     * as a digit does.
+     *
+     * It is a bend and not a slant. How far a point is carried goes by the square of its
+     * height, so the foot of a letter stands as it stood and only the top of it turns;
+     * a plain slant would lean the whole letter, and reads as italics. A letter is one
+     * flat picture, which cannot bend, so each is cut into [STRIPS] strips across and
+     * every strip is carried over by a little more than the one below it.
+     */
+    fun drawLeaning(batch: Batch, text: String, color: Color, lean: Float) {
+        if (lean == 0f) return drawCentred(batch, text, color)
+        font.color = color
+        val cache = font.cache
+        cache.clear()
+        cache.addText(text, -width(text) / 2f, capHeight / 2f)
+
+        // A glyph's corners come as: bottom left, top left, top right, bottom right; each is x, y, colour, u, v.
+        val foot = -capHeight / 2f
+        var tallest = 0f
+        for (page in 0 until font.regions.size) {
+            val corners = cache.getVertices(page)
+            for (glyph in 0 until cache.getVertexCount(page) step QUAD) {
+                tallest = maxOf(tallest, corners[glyph + CORNER + 1] - foot)
+            }
+        }
+        if (tallest <= 0f) return cache.draw(batch) // nothing of it stands above the line: there is no top to turn
+
+        for (page in 0 until font.regions.size) {
+            val count = cache.getVertexCount(page)
+            if (count == 0) continue
+            if (strips.size < count * STRIPS) strips = FloatArray(count * STRIPS)
+            val corners = cache.getVertices(page)
+            var into = 0
+            for (glyph in 0 until count step QUAD) {
+                val left = corners[glyph]
+                val bottom = corners[glyph + 1]
+                val tint = corners[glyph + 2]
+                val top = corners[glyph + CORNER + 1]
+                val right = corners[glyph + 2 * CORNER]
+                val u = corners[glyph + 3]
+                val v = corners[glyph + 4]
+                val u2 = corners[glyph + 2 * CORNER + 3]
+                val v2 = corners[glyph + CORNER + 4]
+                for (strip in 0 until STRIPS) {
+                    val low = strip / STRIPS.toFloat()
+                    val high = (strip + 1) / STRIPS.toFloat()
+                    val lowY = bottom + (top - bottom) * low
+                    val highY = bottom + (top - bottom) * high
+                    val lowV = v + (v2 - v) * low
+                    val highV = v + (v2 - v) * high
+                    val lowX = carried(lowY - foot, tallest, lean)
+                    val highX = carried(highY - foot, tallest, lean)
+                    into = corner(into, left + lowX, lowY, tint, u, lowV)
+                    into = corner(into, left + highX, highY, tint, u, highV)
+                    into = corner(into, right + highX, highY, tint, u2, highV)
+                    into = corner(into, right + lowX, lowY, tint, u2, lowV)
+                }
+            }
+            batch.draw(font.regions[page].texture, strips, 0, into)
+        }
+    }
+
+    /**
+     * How far sideways a point [height] above the baseline is carried, in a figure that
+     * stands [tallest] above it and leans by [lean]: nothing at the baseline or under it.
+     */
+    private fun carried(height: Float, tallest: Float, lean: Float): Float {
+        val up = (height / tallest).coerceIn(0f, 1f)
+        return lean * tallest * up * up
+    }
+
+    private fun corner(into: Int, x: Float, y: Float, tint: Float, u: Float, v: Float): Int {
+        strips[into] = x
+        strips[into + 1] = y
+        strips[into + 2] = tint
+        strips[into + 3] = u
+        strips[into + 4] = v
+        return into + CORNER
+    }
+
     override fun dispose() = font.dispose()
+
+    private companion object {
+        /** How many numbers a corner of a glyph is, and how many the four corners of one are. */
+        const val CORNER = 5
+        const val QUAD = 4 * CORNER
+
+        /** How many strips a leaning glyph is cut into: enough that the bend shows no corners at the size a figure is. */
+        const val STRIPS = 6
+    }
 }
 
 /**
@@ -68,8 +164,9 @@ internal class Face(
  * Its ligatures go unused: the characters are drawn one to a cell, which is what lets a
  * span be found on the page by counting.
  *
- * The world's two faces are the size its figures are. The code side's three are whatever
- * size the window and the zoom call for (see [fit]), and are cut again when that changes.
+ * The world's two faces are the size its figures are: [Build.BODY] is the one number
+ * that says how big that is. The code side's three are whatever size the window and the
+ * zoom call for (see [fit]), and are cut again when that changes.
  */
 internal class Fonts : Disposable {
 
@@ -78,7 +175,7 @@ internal class Fonts : Disposable {
     /** What a figure wears (§9.3). */
     val figure: Face
 
-    /** The line under a figure's feet. */
+    /** The line under a figure. */
     val small: Face
 
     /** The program's text, on its page. */
@@ -96,7 +193,7 @@ internal class Fonts : Disposable {
     init {
         val missing = SYMBOLS.filterNot { generator.hasGlyph(it.code) }
         if (missing.isNotEmpty()) Gdx.app.error("mqthy", "$FILE has no glyph for: $missing")
-        figure = cut(46, moving = true)
+        figure = cut(Build.BODY.toInt(), moving = true)
         small = cut(15)
     }
 

@@ -82,6 +82,11 @@ Logic files import no libGDX and are unit-tested without a window. Drawing happe
 - **`world/Run`** is one press of Run. It calls `evaluate` and holds either the `MqthyCompileError` or a `Timeline`. `again()` implements the re-run rule of §9.4. `worldAfter(n)` rebuilds the world from the beats, via `WorldState.after`, instead of updating it in place. That is why stepping back and scrubbing cost nothing.
 - **`Timeline`** is the beat clock: 0.5 seconds per beat, at speeds 1, 2 and 8. Every event except `BEGIN` and `END` is a beat. Position `k` means exactly `k` beats have played.
 - **`Choreographer.scene(run, staging, ambient)`** computes every `Pose` from scratch each frame, from the timeline position and an ambient clock. Beat `i` is drawn between `worldAfter(i)` and `worldAfter(i+1)`. **Nothing carries over from one frame to the next.** Don't add timers or per-frame state, because that would break pause, step, scrub and repeatable frame capture. `StageRenderer` only reads the poses.
+- **How a figure carries itself** follows the owner's reference: the letter `e` in Alan Becker's *Animation vs. Math*. A figure is its glyph and nothing else. It has no limbs, and no floor is drawn under it.
+  - It moves by hopping and stays rigid. A hop never squashes it; squash is only for breathing and for the crouch of a rewrite.
+  - A hop that goes somewhere tips it back, leading edge up. That is `Pose.turn`, which is positive anticlockwise, so positive when going right. A short hop, or one the figure is only shoved into, stays upright.
+  - It looks at something by bending its top that way. That is `Pose.lean`, drawn by `Face.drawLeaning`.
+  - The angles and distances were measured from the owner's reference frames. They are the constants at the end of `Choreography.kt`. `Build.BODY` is the one number that sets how big figures are.
 - **`Session`** holds the app's state without needing a window:
   - the `TextBuffer`
   - the current `Run`
@@ -98,11 +103,14 @@ Logic files import no libGDX and are unit-tested without a window. Drawing happe
 
 ```sh
 ./gradlew lwjgl3:jar
-java -Dmqthy.script=C:/path/steps.txt -Dmqthy.shots=C:/path/out -jar lwjgl3/build/libs/mqthy-1.0.0.jar
+java -Dmqthy.hidden=1 -Dmqthy.script=C:/path/steps.txt -Dmqthy.shots=C:/path/out -jar lwjgl3/build/libs/mqthy-1.0.0.jar
 ```
 
 - The KDoc in `Script.kt` lists every step.
+- `-Dmqthy.hidden` keeps the window off the screen, so it cannot take the keyboard from whoever is working. Leave it out to watch the script play.
+- Run it from a directory that has no `acceptance.mqthy` of its own. libGDX looks for the opening program in the working directory before it looks in the jar.
 - Nothing plays until a `press F5` step.
+- To judge motion, take twelve or more shots per beat (`advance 0.041667` between them) and tile them into a contact sheet with ffmpeg.
 - A script uses its own clipboard and leaves the saved zoom setting alone.
 - Read the PNGs afterwards. A blank frame means the run failed.
 - Never test input with a tool that types into whichever window has focus, such as SendKeys. That window may be the owner's editor.
@@ -116,6 +124,7 @@ java -Dmqthy.script=C:/path/steps.txt -Dmqthy.shots=C:/path/out -jar lwjgl3/buil
   - `UndefinedReason.TYPE_UNKNOWN`
   - `Event.Spawn.name`, set when a name is referenced
   - how `UNDEFINED` events and absorbs into an undefined operand ("ghosts") are emitted, documented in `Event.kt`
+  - figures without limbs, and a world with no floor line; §9.3 still says "a glyph with limbs"
 
   Don't change these to match the README. When code and README disagree anywhere else, ask the owner.
 - README §11 lists what v0.1 leaves out. Don't add any of it unasked: comparisons and `==`, complex numbers, rebinding, π/e/trig/logs, user-defined functions, control flow, strings, comments, and denesting radicals.

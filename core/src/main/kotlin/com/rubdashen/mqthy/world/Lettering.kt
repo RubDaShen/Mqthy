@@ -4,7 +4,7 @@ import com.rubdashen.mqthy.ComputedType
 
 /**
  * README §9.1 — what a figure is lettered with: the glyph it wears, and the smaller line
- * that goes under its feet.
+ * that goes under it.
  *
  * A named value wears its name; an unnamed one wears its rendered value. The line
  * underneath says the rest: for a citizen, the value and the type its name goes by; for

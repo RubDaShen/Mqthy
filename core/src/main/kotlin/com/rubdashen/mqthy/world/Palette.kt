@@ -22,9 +22,6 @@ internal object Palette {
     /** The world: black, as a stage is before anyone is on it. */
     val world: Color = Color.valueOf("000000")
 
-    /** The floors the world's figures stand on. */
-    val floor: Color = Color.valueOf("3a3a3a")
-
     /**
      * The code panel: the bar across its top, the page under that, and the rule down the
      * page. The first two are the colours the panel's rounded corners are drawn in, in the

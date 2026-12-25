@@ -1,36 +1,47 @@
 package com.rubdashen.mqthy.world
 
 /**
- * README §9.3 — the build of a figure, at full size: "the variable's name (or rendered
- * value) as a glyph with limbs". The glyph is the body; these are the limbs' lengths and
- * the room the body takes, in the same units the stage is measured in.
+ * README §9.3 — the build of a figure, at full size.
+ *
+ * A figure is the variable's name, or its rendered value, and nothing else: the glyph is
+ * the whole character. §9.3 still says "a glyph with limbs"; the owner has since settled
+ * that there are none, after the letter `e` of Alan Becker's *Animation vs. Math*, which
+ * gets about by hopping and looks at things by leaning the top of itself their way. So
+ * these are only the sizes of what it wears and the room it takes, in the same units the
+ * stage is measured in.
  */
 internal object Build {
-    /** The height of the body: the line the glyph is lettered on. */
+    /**
+     * The height of the body: the line the glyph is lettered on. Every move is measured in
+     * these, and the face a figure wears is cut at this size (see [Fonts]), so this one
+     * number is how big everybody is.
+     */
     const val BODY = 46f
-    const val LEG = 30f
-    const val ARM = 26f
 
-    /** How thick a limb is: about the weight of a stroke of the glyph, so that the two belong together. */
-    const val LIMB = 4f
+    /**
+     * How far above its foot the middle of a figure is: half the height of a digit or a
+     * capital, which is what it is turned about and where a mark made around it is centred.
+     * A digit of this face stands seven tenths as tall as the line it is lettered on.
+     */
+    const val MIDDLE = 0.35f * BODY
 
-    /** How high a ghost hangs in the air (§5): it has no legs to stand on. */
+    /** How high a ghost hangs in the air (§5): it does not stand on anything. */
     const val HOVER = 12f
 
     /** A figure is given room for at least this many characters, however little it wears. */
     const val LEAST_CELLS = 2
 
-    /** The room a figure needs beside its body, for its arms and for the next figure's. */
-    const val ELBOW_ROOM = 48f
+    /** The room a figure keeps clear beside what it wears: to hop, to lean, and to land beside the next one. */
+    const val CLEARANCE = 48f
 
-    /** The same, around the line under its feet. */
+    /** The same, around the line under it. */
     const val CAPTION_ROOM = 28f
 
     /** How far below the floor that line is lettered. */
     const val CAPTION_DROP = 24f
 }
 
-/** A place to stand: where the feet go, how big the figure is, and whether its caption shows. */
+/** A place to stand: where the foot goes, how big the figure is, and whether its caption shows. */
 data class Spot(val x: Float, val y: Float, val scale: Float, val captioned: Boolean)
 
 /** Where everybody stands, and who there was no room for. */
@@ -53,7 +64,8 @@ class Arrangement internal constructor(
  * "Named values persist, wear their name, and rest at the edges of the arena. Unnamed
  * values are short-lived, wear their rendered value, and spawn in the arena." So there
  * are two floors: the arena's, where the action is, and the edge below and in front of
- * it, where the citizens wait at a smaller size.
+ * it, where the citizens wait at a smaller size. Neither is drawn. The owner's world has
+ * no line to say where the floor is: it is there because everyone lands on it.
  *
  * A row that is too long for the stage gives ground in three steps — first the captions
  * go, then everyone shrinks, and only then are the earliest left out.
@@ -66,7 +78,7 @@ internal class Staging(
     val height: Float,
     /** The width of one character of what a figure wears, at full size. */
     val cell: Float,
-    /** The width of one character of the line under its feet. */
+    /** The width of one character of the line under it. */
     private val captionCell: Float,
 ) {
     /** The floor the citizens rest on: near the bottom, with room under it for their captions. */
@@ -74,7 +86,7 @@ internal class Staging(
 
     /** The floor of the arena: above the citizens' heads, and never so high that there is no sky to fall from. */
     val arenaFloor: Float = maxOf(
-        edgeFloor + EDGE_SCALE * (Build.LEG + Build.BODY) + HEADROOM + Build.CAPTION_DROP,
+        edgeFloor + EDGE_SCALE * Build.BODY + HEADROOM + Build.CAPTION_DROP,
         height * ARENA_HEIGHT,
     )
 
@@ -87,9 +99,9 @@ internal class Staging(
         return Arrangement(spots, arenaLeftOut, edgeLeftOut)
     }
 
-    /** The width of a figure's body at full size, with the room its arms need. */
+    /** The width of a figure's body at full size, with the room it keeps clear beside it. */
     private fun body(lettering: Lettering): Float =
-        maxOf(lettering.label.length, Build.LEAST_CELLS) * cell + Build.ELBOW_ROOM
+        maxOf(lettering.label.length, Build.LEAST_CELLS) * cell + Build.CLEARANCE
 
     private fun caption(lettering: Lettering): Float = lettering.caption.length * captionCell + Build.CAPTION_ROOM
 

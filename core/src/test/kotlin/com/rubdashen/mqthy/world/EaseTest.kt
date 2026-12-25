@@ -14,6 +14,7 @@ class EaseTest {
         "intoHard" to Ease::intoHard,
         "out" to Ease::out,
         "inOut" to Ease::inOut,
+        "smooth" to Ease::smooth,
         "overshoot" to Ease::overshoot,
     )
 
@@ -27,7 +28,7 @@ class EaseTest {
 
     @Test
     fun `the plain curves never go backwards and never leave the range`() {
-        for (name in listOf("into", "intoHard", "out", "inOut")) {
+        for (name in listOf("into", "intoHard", "out", "inOut", "smooth")) {
             val curve = curves.getValue(name)
             steps.zipWithNext { a, b -> assertTrue(curve(b) >= curve(a), "$name goes backwards at $b") }
             steps.forEach { assertTrue(curve(it) in 0f..1f, "$name leaves the range at $it") }
@@ -46,6 +47,38 @@ class EaseTest {
         assertTrue(Ease.inOut(0.1f) < 0.1f)
         assertTrue(Ease.inOut(0.9f) > 0.9f)
         steps.forEach { assertEquals(1f, Ease.inOut(it) + Ease.inOut(1f - it), 1e-5f) }
+
+        // The gentle one takes anything: it is nothing below the range, and all of it above.
+        assertEquals(0f, Ease.smooth(-3f))
+        assertEquals(1f, Ease.smooth(7f))
+        assertEquals(0.5f, Ease.smooth(0.5f), 1e-6f)
+    }
+
+    @Test
+    fun `a figure tips back as it leaves the floor, stays tipped, and rocks upright once it is down`() {
+        // From a standing start it is upright, and tipped right back a fifth of the way through its time in the air.
+        assertEquals(0f, Ease.tipped(0f, fromRest = true, last = true), 1e-6f)
+        assertTrue(Ease.tipped(0.2f, fromRest = true, last = true) > 0.7f)
+
+        // Carrying on from an arc before, it is tipped as far as it goes at both ends and least at the top:
+        // 23.5 degrees of 38.5 in the owner's reference.
+        assertEquals(1f, Ease.tipped(0f, fromRest = false, last = false), 1e-6f)
+        assertEquals(1f, Ease.tipped(1f, fromRest = false, last = false), 1e-6f)
+        assertEquals(0.65f, Ease.tipped(0.5f, fromRest = false, last = false), 1e-6f)
+        steps.forEach { assertTrue(Ease.tipped(it, fromRest = false, last = false) > 0.649f, "it levels out at $it") }
+
+        // Whichever arc it is, it never tips forwards in the air, and never further than all the way.
+        for (fromRest in listOf(true, false)) for (last in listOf(true, false)) {
+            steps.forEach { assertTrue(Ease.tipped(it, fromRest, last) in 0f..1f, "$fromRest $last at $it") }
+        }
+
+        // The last arc comes down with half of it left, which is where the rocking starts...
+        assertEquals(0.5f, Ease.tipped(1f, fromRest = true, last = true), 1e-6f)
+        assertEquals(Ease.tipped(1f, fromRest = false, last = true), Ease.rock(0f), 1e-6f)
+        // ...and the rocking goes through upright, a little past it, and dies away to exactly nothing.
+        assertTrue(steps.any { Ease.rock(it) < -0.01f })
+        assertTrue(steps.all { Ease.rock(it) > -0.15f && Ease.rock(it) <= 0.5f })
+        assertEquals(0f, Ease.rock(1f), 0f)
     }
 
     @Test

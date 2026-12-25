@@ -18,7 +18,7 @@ class Pose internal constructor(
     var label = ""
         internal set
 
-    /** The smaller line under its feet. */
+    /** The smaller line under it. */
     var caption = ""
         internal set
 
@@ -26,11 +26,11 @@ class Pose internal constructor(
     var captionAlpha = 1f
         internal set
 
-    /** Where its feet are, from the left of the stage. */
+    /** Where it stands, from the left of the stage: the middle of the foot of what it wears. */
     var x = 0f
         internal set
 
-    /** The floor it stands on, from the bottom of the stage. */
+    /** The floor it stands on, from the bottom of the stage. The floor is never drawn; this is where it is. */
     var y = 0f
         internal set
 
@@ -41,7 +41,11 @@ class Pose internal constructor(
     var scale = 1f
         internal set
 
-    /** Above zero it is wider and shorter; below, taller and thinner. The weight in a landing. */
+    /**
+     * Above zero it is wider and shorter; below, taller and thinner. Its breathing, and
+     * the crouch before it rewrites itself: never a hop, which leaves it as stiff as it
+     * was. Its foot stays where it is: it is the top that comes down or goes up.
+     */
     var squash = 0f
         internal set
 
@@ -49,8 +53,21 @@ class Pose internal constructor(
     var flip = 1f
         internal set
 
-    /** A spin in the plane of the screen, in degrees, anticlockwise. */
+    /**
+     * A turn in the plane of the screen, about its own middle, in degrees, anticlockwise.
+     * This is the swing of a figure that is going somewhere: tipped back, its leading
+     * edge up, for as long as it is off the floor. So it is above zero going right, and
+     * below going left.
+     */
     var turn = 0f
+        internal set
+
+    /**
+     * How far its top is carried to one side while its foot stays put, as a part of its
+     * height: above zero to the right, below to the left. It has no eyes, and this is how
+     * it looks at something.
+     */
+    var lean = 0f
         internal set
 
     /** `0` not there, `1` there. */
@@ -61,18 +78,13 @@ class Pose internal constructor(
     var named = 0f
         internal set
 
-    /** `0` solid, `1` a ghost (§5): pale, legless, and hanging in the air. */
+    /** `0` solid, `1` a ghost (§5): pale, and hanging in the air. */
     var ghost = 0f
         internal set
 
-    /** Each arm, from `0` hanging at its side to `1` thrown up over its head. */
-    var armLeft = 0f
-        internal set
-    var armRight = 0f
-        internal set
-
     override fun toString(): String = String.format(
-        Locale.ROOT, "%s \"%s\" at %.1f,%.1f lift %.1f scale %.2f alpha %.2f", id, label, x, y, lift, scale, alpha,
+        Locale.ROOT, "%s \"%s\" at %.1f,%.1f lift %.1f scale %.2f alpha %.2f turn %.0f lean %.2f",
+        id, label, x, y, lift, scale, alpha, turn, lean,
     )
 }
 
@@ -162,7 +174,7 @@ class Scene internal constructor(
     val shake: Float,
     /** The beat on show, whose colour the [Ink.BEAT] marks take; `null` when nothing has happened yet. */
     val beat: Beat?,
-    /** The arrangement everything is settling into, for whoever draws the floors. */
+    /** The arrangement everything is settling into, for whoever has to say who was left out of it. */
     val arrangement: Arrangement,
 ) {
     operator fun get(id: String): Pose? = poses.firstOrNull { it.id == id }

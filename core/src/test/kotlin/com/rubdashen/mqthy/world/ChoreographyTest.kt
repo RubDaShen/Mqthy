@@ -61,8 +61,7 @@ class ChoreographyTest {
             assertEquals(want.captionAlpha, got.captionAlpha, tolerance / 50f, "$who caption")
             assertEquals(want.named, got.named, tolerance / 50f, "$who named")
             assertEquals(want.ghost, got.ghost, tolerance / 50f, "$who ghost")
-            assertEquals(want.armLeft, got.armLeft, tolerance / 50f, "$who left arm")
-            assertEquals(want.armRight, got.armRight, tolerance / 50f, "$who right arm")
+            assertEquals(want.lean, got.lean, tolerance / 50f, "$who lean")
         }
     }
 
@@ -103,7 +102,7 @@ class ChoreographyTest {
                     assertEquals(0f, pose.turn)
                     assertEquals(if (figure.isCitizen) 1f else 0f, pose.named)
                     assertEquals(if (figure.isGhost) 1f else 0f, pose.ghost)
-                    // Only a ghost is off the floor: it has no legs to stand on (§5).
+                    // Only a ghost is off the floor: it does not stand on anything (§5).
                     if (!figure.isGhost) assertEquals(0f, pose.lift, 1e-4f)
                 }
             }
@@ -174,40 +173,72 @@ class ChoreographyTest {
     // ------------------------------------------------------------------ spawn
 
     @Test
-    fun `a spawn drops the value in from above and lands it on its feet`() {
+    fun `a spawn throws the value in from the open side, and it strides to its place`() {
         val run = Run(sample) // spawn 1 · spawn 3 · spawn 4 · absorb · absorb · bind
         val spot = staging.arrange(run.worldAfter(1))["v1"]!!
 
-        // Not there yet; then above the top of the stage, and falling; then standing on its place.
+        // Not there yet; then above the top of the stage, and falling; then on the floor.
         assertNull(scene(run, 0, 0f)["v1"])
-        val heights = listOf(0.05f, 0.2f, 0.3f, 0.4f, 0.47f).map { scene(run, 0, it)["v1"]!!.lift }
+        val falling = listOf(0.05f, 0.12f, 0.19f, 0.26f, 0.32f).map { scene(run, 0, it)["v1"]!! }
+        val heights = falling.map { it.lift }
         assertTrue(heights.first() > staging.height - spot.y, "it starts below the top of the stage: $heights")
         assertEquals(heights.sortedDescending(), heights)
         assertEquals(0f, heights.last())
         // Falling, it gathers speed.
+        assertTrue(heights[0] - heights[1] < heights[1] - heights[2])
         assertTrue(heights[1] - heights[2] < heights[2] - heights[3])
-        // It leaves a trail in the air behind it, and none once it is standing.
-        assertTrue(scene(run, 0, 0.4f).trails.count { it.id == "v1" } >= 2)
-        assertTrue(scene(run, 0, 0.9f).trails.isEmpty())
+        // It comes down at a slant, from the right: the one side nobody is standing on...
+        assertEquals(falling.map { it.x }.sortedDescending(), falling.map { it.x })
+        assertTrue(falling.first().x > spot.x + 2f * Build.BODY)
+        // ...and leaves a trail in the air behind it.
+        assertTrue(scene(run, 0, 0.25f).trails.count { it.id == "v1" } >= 2)
 
-        val landing = scene(run, 0, 0.465f)["v1"]!!
-        assertEquals(0f, landing.lift)
-        assertEquals(spot.x, landing.x)
-        assertTrue(landing.squash > 0.3f, "it lands with its weight: ${landing.squash}")
-        assertTrue(scene(run, 0, 0.4f)["v1"]!!.squash < 0f, "it is stretched as it falls")
-        assertEquals(1f, scene(run, 0, 0.4f)["v1"]!!.armLeft, 0.1f)
-        assertEquals(0f, scene(run, 0, 0.98f)["v1"]!!.armLeft, 0.1f)
+        // It finds the floor a stride short of its place, tipped back as far as it goes.
+        // Going left, that is clockwise: it is the leading edge that comes up.
+        val touched = falling.last()
+        assertTrue(touched.x > spot.x + 0.5f * Build.BODY, "it comes straight down on its place: ${touched.x}")
+        assertTrue(touched.turn < -25f, "it comes down upright: ${touched.turn}")
 
-        // The landing is marked, and the stage feels it.
-        val marks = scene(run, 0, 0.55f)
+        // From there it goes to its place in one stride: off the floor, and still tipped back.
+        val striding = scene(run, 0, 0.53f)["v1"]!!
+        assertTrue(striding.lift > 10f)
+        assertTrue(striding.x > spot.x && striding.x < touched.x)
+        assertTrue(striding.turn < -15f && striding.turn > touched.turn, "there is no swing in it: ${striding.turn}")
+
+        // It comes down on its place with some of that left, rocks upright, and is still.
+        val down = scene(run, 0, 0.73f)["v1"]!!
+        assertEquals(spot.x, down.x, 1e-3f)
+        assertEquals(0f, down.lift, 1e-3f)
+        assertTrue(down.turn < -5f && down.turn > striding.turn, "it lands as tipped as it flew: ${down.turn}")
+        val standing = scene(run, 0, 0.95f)
+        assertEquals(0f, standing["v1"]!!.turn, 1e-3f)
+        assertTrue(standing.trails.isEmpty())
+
+        // It is stiff: nothing in all that squashes it or draws it out.
+        for (progress in listOf(0.2f, 0.32f, 0.53f, 0.73f)) {
+            assertTrue(abs(scene(run, 0, progress)["v1"]!!.squash) < 0.03f, "it is squashed at $progress")
+        }
+
+        // Where it first came down is marked, and the stage feels it.
+        val marks = scene(run, 0, 0.4f)
         assertTrue(marks.effects.any { it is Effect.Ring && it.flatten < 1f })
         assertTrue(marks.effects.count { it is Effect.Speck && it.ink == Ink.DUST } >= 4)
         assertTrue(marks.shake > 0f)
-        assertEquals(0f, scene(run, 0, 0.3f).shake)
+        assertEquals(0f, scene(run, 0, 0.2f).shake)
     }
 
     @Test
-    fun `those already there make room for a newcomer`() {
+    fun `a long word tips less than a single letter does`() {
+        // Tipped as far as a digit is, the far end of six of them would be up over everyone's head.
+        fun tipped(program: String) = abs(scene(Run(program), 0, 0.32f)["v1"]!!.turn)
+        val one = tipped("val f = 3;")
+        val six = tipped("val f = 100000;")
+        assertTrue(one > 25f)
+        assertTrue(six > 5f && six < one / 2f, "six digits tip $six")
+    }
+
+    @Test
+    fun `those already there look at a newcomer, and hop aside for it`() {
         val run = Run(sample)
         val before = staging.arrange(run.worldAfter(1))["v1"]!!.x
         val after = staging.arrange(run.worldAfter(2))["v1"]!!.x
@@ -217,8 +248,19 @@ class ChoreographyTest {
         assertEquals(before, path.first())
         assertEquals(path.sortedDescending(), path)
         assertEquals(after, path.last(), 1e-3f)
-        // It is out of the way before the newcomer lands.
+        // It is out of the way before the newcomer is down.
         assertEquals(after, scene(run, 1, 0.47f)["v1"]!!.x, 0.5f)
+
+        // It goes in one hop, and upright: it is only making room, and it has not far to go.
+        val hopping = (15..43).map { scene(run, 1, it / 100f)["v1"]!! }
+        assertTrue(hopping.maxOf { it.lift } > 10f)
+        assertTrue(hopping.all { it.turn == 0f }, "there is a swing in it")
+
+        // It looks at whoever is coming, the top of it leant that way — to the right, where
+        // a newcomer always is — and so does everyone else who is waiting.
+        assertTrue(scene(run, 1, 0.5f)["v1"]!!.lean > 0.25f)
+        val watching = scene(run, 2, 0.5f)
+        assertTrue(watching["v1"]!!.lean > 0.25f && watching["v2"]!!.lean > 0.25f)
     }
 
     @Test
@@ -229,7 +271,7 @@ class ChoreographyTest {
         val place = staging.arrange(run.worldAfter(3))["v2"]!!
 
         // It starts where the citizen stands, at the citizen's size and in the citizen's colour...
-        val leaving = scene(run, 2, 0.08f)["v2"]!!
+        val leaving = scene(run, 2, 0.065f)["v2"]!!
         assertEquals(citizen.x, leaving.x, 2f)
         assertEquals(citizen.y, leaving.y, 2f)
         assertEquals(citizen.scale, leaving.scale, 0.02f)
@@ -237,9 +279,11 @@ class ChoreographyTest {
         // ...wearing the value, not the name: it is a copy of what `a` holds.
         assertEquals("3", leaving.label)
 
-        // It goes up and over, growing as it comes...
+        // It goes up in one leap, tipped back as anything going a long way is, growing as it comes...
         val over = scene(run, 2, 0.34f)["v2"]!!
-        assertTrue(over.lift > 30f)
+        assertTrue(over.lift > 15f)
+        assertTrue(over.y > citizen.y && over.y < place.y)
+        assertTrue(abs(over.turn) > 15f, "there is no swing in it: ${over.turn}")
         assertTrue(over.scale > citizen.scale && over.scale < place.scale)
         assertTrue(over.named > 0f && over.named < 1f)
 
@@ -270,10 +314,14 @@ class ChoreographyTest {
         val four = staging.arrange(run.worldAfter(3))["v3"]!!
         val meet = (three.x + four.x) / 2f
 
-        // They draw back first, and then they charge.
-        val gathered = scene(run, 3, 0.13f)
+        // They eye each other and draw back first, and then they charge: each with its
+        // leading edge up, which is one way about for one of them and the other for the other.
+        val gathered = scene(run, 3, 0.11f)
         assertTrue(gathered["v2"]!!.x < three.x)
         assertTrue(gathered["v3"]!!.x > four.x)
+        assertTrue(gathered["v2"]!!.lean > 0.25f && gathered["v3"]!!.lean < -0.25f)
+        val charging = scene(run, 3, 0.4f)
+        assertTrue(charging["v2"]!!.turn > 10f && charging["v3"]!!.turn < -10f)
         val gaps = listOf(0.14f, 0.24f, 0.34f, 0.4399f).map { scene(run, 3, it).let { s -> s["v3"]!!.x - s["v2"]!!.x } }
         assertEquals(gaps.sortedDescending(), gaps)
         // A charge gathers speed: more ground is covered late than early.
@@ -298,7 +346,6 @@ class ChoreographyTest {
         assertEquals(meet, result.x, 1.5f)
         assertTrue(result.lift > 0f)
         assertTrue(result.scale < 1f)
-        assertTrue(result.armLeft > 0f && result.armRight > 0f)
 
         // It overshoots its size on the way out, and settles.
         assertTrue((60..75).any { scene(run, 3, it / 100f)["v4"]!!.scale > 1.02f })
@@ -320,6 +367,9 @@ class ChoreographyTest {
         assertEquals(way.sorted(), way)
         assertEquals(meet, way.first(), 0.01f)
         assertEquals(place, way.last(), 0.01f)
+
+        // It had less than a stride to go, and a hop that short has no swing in it.
+        assertTrue((50..80).all { scene(run, 2, it / 100f)["v3"]!!.turn == 0f })
 
         // The wide one has further to come, and each stops at its own edge of the meeting place.
         val meeting = scene(run, 2, 0.4399f)
@@ -479,7 +529,7 @@ class ChoreographyTest {
     }
 
     @Test
-    fun `a bind re-letters the value with its name and walks it to the edge`() {
+    fun `a bind re-letters the value with its name, and it leaps down to the edge`() {
         val run = Run(sample)
         assertEquals("bind", verbs(run)[5])
         val id = "v5"
@@ -496,21 +546,65 @@ class ChoreographyTest {
         assertEquals(arena.y, named.y)
         assertEquals("13", scene(run, 5, 0.15f)[id]!!.label)
 
-        // ...and then goes down to the edge, in hops, shrinking as it goes.
-        val way = listOf(0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.87f).map { scene(run, 5, it)[id]!! }
+        // ...and then goes down to the edge in one leap, shrinking as it goes.
+        val way = listOf(0.4f, 0.5f, 0.6f, 0.7f, 0.8f, 0.83f).map { scene(run, 5, it)[id]!! }
         assertEquals(way.map { it.y }.sortedDescending(), way.map { it.y })
         assertEquals(way.map { it.scale }.sortedDescending(), way.map { it.scale })
         assertTrue(way.any { it.lift > 15f })
-        // Between the two hops it touches down.
-        assertEquals(0f, scene(run, 5, 0.63f)[id]!!.lift, 0.5f)
+        // It is a thing thrown: up off the arena's floor first, and then down faster and faster.
+        val heights = listOf(0.4f, 0.46f, 0.6f, 0.72f, 0.83f).map { scene(run, 5, it)[id]!!.let { pose -> pose.y + pose.lift } }
+        assertTrue(heights[1] > heights[0] + 5f, "it does not leave the floor upwards: $heights")
+        assertTrue(heights[1] - heights[2] < heights[2] - heights[3], "it does not gather speed: $heights")
+        assertEquals(heights.drop(1).sortedDescending(), heights.drop(1))
+        // All that way it is tipped back, and it comes down still tipped.
+        assertTrue(way.drop(1).all { abs(it.turn) > 12f }, "it leaps upright: ${way.map { it.turn }}")
 
         val home = scene(run, 5, 0.99f)[id]!!
         assertEquals(edge.x, home.x, 0.5f)
         assertEquals(edge.y, home.y, 0.5f)
         assertEquals(edge.scale, home.scale, 0.01f)
+        assertEquals(0f, home.lift, 0.5f)
+        assertEquals(0f, home.turn, 1f)
         assertEquals(1f, home.captionAlpha, 0.1f)
         // In the air between the two floors its caption is on neither.
         assertEquals(0f, scene(run, 5, 0.6f)[id]!!.captionAlpha)
+    }
+
+    @Test
+    fun `a figure tips back from the way it is going, and those at the edge watch it come`() {
+        // b is named in the middle of the arena, and its place at the edge is off to the right, beside a.
+        val run = Run(acceptance)
+        assertEquals("bind", verbs(run)[4])
+        val id = run.timeline.beats[4].subject
+        val resting = run.worldAfter(4).citizens.single().id
+        val start = staging.arrange(run.worldAfter(4))[id]!!
+        val end = staging.arrange(run.worldAfter(5))[id]!!
+        assertTrue(end.x > start.x + Build.BODY)
+
+        // It looks where it is going before it leaves, and goes with its leading edge up.
+        assertTrue(scene(run, 4, 0.38f)[id]!!.lean > 0.1f)
+        assertTrue(scene(run, 4, 0.6f)[id]!!.turn > 15f)
+
+        // The one already resting there looks at where it will come down, and is out of the way by then.
+        val watching = scene(run, 4, 0.7f)[resting]!!
+        assertTrue(watching.x < end.x)
+        assertTrue(watching.lean > 0.25f)
+        val place = staging.arrange(run.worldAfter(5))[resting]!!
+        assertEquals(place.x, scene(run, 4, 0.82f)[resting]!!.x, 1e-3f)
+    }
+
+    @Test
+    fun `a ghost glides where another would hop, and never tips`() {
+        // §5: it hangs in the air, so it has no floor to push off from.
+        val run = Run(ghosts)
+        val binding = run.timeline.beats.first { it.event is Event.Bind } // i, which is undefined, goes to the edge
+        val id = binding.subject
+        val way = (40..84 step 4).map { scene(run, binding.index, it / 100f)[id]!! }
+        assertTrue(way.all { it.ghost == 1f && it.turn == 0f }, "it tips: ${way.map { it.turn }}")
+        assertEquals(way.map { it.y }.sortedDescending(), way.map { it.y })
+        assertTrue(way.first().y > way.last().y + 50f)
+        // Nothing but its hovering holds it up: it does not go up before it goes down.
+        assertTrue(way.all { it.lift < 12f })
     }
 
     @Test
@@ -536,10 +630,13 @@ class ChoreographyTest {
         for (id in moments.first().poses.map { it.id }) {
             val poses = moments.map { it[id]!! }
             val place = staging.arrange(run.worldAfter(17))[id]!!
-            // It breathes and lets its arms swing...
+            // It breathes; now and then it looks to one side, and to the other the next time,
+            // though mostly it looks at nothing...
             assertTrue(poses.maxOf { it.squash } - poses.minOf { it.squash } > 0.02f, "$id does not breathe")
-            assertTrue(poses.maxOf { it.armLeft } - poses.minOf { it.armLeft } > 0.05f, "$id holds its arms still")
-            // ...and now and then gives a little hop, but it never leaves its place.
+            assertTrue(poses.maxOf { it.lean } > 0.25f && poses.minOf { it.lean } < -0.25f, "$id never looks about")
+            assertTrue(poses.count { it.lean == 0f } > poses.size / 2, "$id is always looking at something")
+            // ...and now and then gives a little hop, upright, but it never leaves its place.
+            assertTrue(poses.all { it.turn == 0f }, "$id swings where it stands")
             assertTrue(poses.any { it.lift > 3f }, "$id never hops")
             assertTrue(poses.count { it.lift > 0.01f } < poses.size / 4, "$id is hardly ever on the floor")
             assertTrue(poses.all { it.lift < 8f && it.x == place.x && it.y == place.y })
@@ -662,7 +759,7 @@ class ChoreographyTest {
                         assertTrue(before[pose.id] != null || after[pose.id] != null, "$context: ${pose.id} is nobody")
                         val numbers = listOf(
                             pose.x, pose.y, pose.lift, pose.scale, pose.squash, pose.flip, pose.turn,
-                            pose.alpha, pose.captionAlpha, pose.named, pose.ghost, pose.armLeft, pose.armRight,
+                            pose.alpha, pose.captionAlpha, pose.named, pose.ghost, pose.lean,
                         )
                         assertTrue(numbers.all { it.isFinite() }, "$context: $pose is not a number")
                         assertTrue(pose.alpha > 0f && pose.alpha <= 1f, "$context: alpha ${pose.alpha}")
@@ -671,8 +768,10 @@ class ChoreographyTest {
                         assertTrue(pose.named in 0f..1f && pose.ghost in 0f..1f, "$context: $pose")
                         assertTrue(pose.scale > 0f && pose.scale < 1.3f, "$context: scale ${pose.scale}")
                         assertTrue(abs(pose.squash) < 0.5f, "$context: squash ${pose.squash}")
+                        assertTrue(abs(pose.lean) < 0.4f, "$context: lean ${pose.lean}")
                         assertTrue(pose.lift >= -0.01f, "$context: ${pose.id} is under the floor")
-                        val onStage = pose.x > -50f && pose.x < staging.width + 50f
+                        // A value thrown in comes from beyond the right-hand side, while it is still above the top.
+                        val onStage = pose.x > -50f && pose.x < staging.width + staging.height / 2f
                         assertTrue(onStage, "$context: ${pose.id} is off at ${pose.x}")
                         assertTrue(pose.label.isNotEmpty(), "$context: ${pose.id} wears nothing")
                     }

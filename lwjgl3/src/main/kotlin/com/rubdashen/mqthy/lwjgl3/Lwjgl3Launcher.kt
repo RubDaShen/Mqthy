@@ -34,8 +34,12 @@ object Lwjgl3Launcher {
             configuration.setWindowedMode(1280, 720)
             //// Any smaller than this and the world's half of the window has no room left for its stage.
             configuration.setWindowSizeLimits(720, 600, -1, -1)
-            //// Four samples a pixel: the figures are made of slanted lines, which are all steps without it.
+            //// Four samples a pixel: a figure tips as it hops, and the rings and streaks a beat leaves are
+            //// slanted lines. Without it the edges of all of them are steps.
             configuration.setBackBufferConfig(8, 8, 8, 8, 16, 0, 4)
+            //// A script that is only after pictures (see Script in core) has no need of a window anyone can
+            //// see, and one that comes up takes the keyboard from whoever is working: -Dmqthy.hidden keeps it away.
+            if (System.getProperty("mqthy.hidden") != null) configuration.setInitialVisible(false)
             //// You can change these files; they are in lwjgl3/src/main/resources/ .
             //// They can also be loaded from the root of assets/ .
             configuration.setWindowIcon("libgdx128.png", "libgdx64.png", "libgdx32.png", "libgdx16.png")
